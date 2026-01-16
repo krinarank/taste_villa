@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Menu</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* ===== FOOD CARD STYLE ===== */
+        .food-card {
+            font-size: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .food-card img {
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .food-card .card-title {
+            font-size: 16px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .price {
+            color: #198754;
+            font-weight: 600;
+        }
+
+        .calories {
+            font-size: 12px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= HEADER / NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">Restaurant</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/menu/">Menu</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- ================= HEADER END ================= -->
+
+<!-- ================= MENU SECTION ================= -->
+<div class="container py-4">
+
+    <h2 class="mb-4 text-center">🍽 Our Menu</h2>
+
+    {% for cat in menu_data %}
+        <h4 class="mt-4 text-primary">{{ cat.category.category_name }}</h4>
+
+        {% for sub in cat.subcategories %}
+            <h6 class="text-secondary mb-2">{{ sub.subcategory.subcategory_name }}</h6>
+
+            <div class="row">
+                {% for item in sub.items %}
+                    <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+                        <div class="card food-card shadow-sm h-100">
+
+                            {% if item.images.first %}
+                                <img src="{{ item.images.first.img_url.url }}" class="card-img-top">
+                            {% endif %}
+
+                            <div class="card-body py-2">
+                                <h6 class="card-title">{{ item.name }}</h6>
+                                <div class="price">₹ {{ item.price }}</div>
+                                <div class="calories">{{ item.calories }} cal</div>
+                            </div>
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+        {% endfor %}
+    {% endfor %}
+
+</div>
+<!-- ================= MENU END ================= -->
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
